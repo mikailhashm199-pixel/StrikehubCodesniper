@@ -1,0 +1,83 @@
+-- STRIKE HUB - Code Redeemer
+-- Partial copy of the code supplied in chat.
+-- IMPORTANT: The supplied paste ended inside the SAB_DB table at:
+-- ["divine color"] = "YELLOW",
+-- The remaining UI, event handlers, and redeem logic were not provided.
+-- This file is therefore an incomplete excerpt and is NOT a runnable script.
+
+local cloneref = cloneref or function(o) return o end
+local function svc(name)
+    local ok, s = pcall(function() return game:GetService(name) end)
+    if not ok or not s then return nil end
+    local ok2, r = pcall(cloneref, s)
+    if ok2 and r then return r end
+    return s
+end
+
+local Players = svc("Players")
+local ReplicatedStorage = svc("ReplicatedStorage")
+local RunService = svc("RunService")
+local UserInputService = svc("UserInputService")
+local HttpService = svc("HttpService")
+local TweenService = svc("TweenService")
+local CoreGui = svc("CoreGui")
+
+local player = Players.LocalPlayer
+if not player then
+    Players:GetPropertyChangedSignal("LocalPlayer"):Wait()
+    player = Players.LocalPlayer
+end
+local playerGui = player:WaitForChild("PlayerGui")
+
+local env = (typeof(getgenv) == "function" and getgenv()) or _G
+
+-- Previous-instance cleanup
+if env.StrikeHubStop then pcall(env.StrikeHubStop) end
+if env.Skyr0Stop then pcall(env.Skyr0Stop) end
+if env.StopAura then pcall(env.StopAura) end
+if type(env._KatanaConnections) == "table" then
+    for _, connection in ipairs(env._KatanaConnections) do
+        pcall(function() connection:Disconnect() end)
+    end
+    env._KatanaConnections = {}
+end
+
+local getupvalues = (debug and debug.getupvalues) or getupvalues
+local getconns = getconnections or (debug and debug.getconnections)
+local setupv = (debug and debug.setupvalue) or setupvalue
+
+local CONFIG_FILE = "strike_hub_code_redeemer.json"
+local cfg = {
+    sniper = true,
+    autoSubmit = true,
+    submitAfter = 3,
+    retypeInvalid = false,
+    riddleSolver = true,
+    redeemDelay = 0.05,
+    menuScale = 1.00,
+}
+
+local UI_NAME = "StrikeHub_CodeRedeemer"
+
+-- SAB knowledge-base excerpt from the supplied script:
+local SAB_DB = {
+    ["real name"] = "SAMMY",
+    ["favorite color"] = "BLUE",
+    ["favorite sport"] = "FOOTBALL",
+    ["favorite food"] = "PIZZA",
+    ["first mutation"] = "BLOODROT",
+    ["second mutation"] = "CANDY",
+    ["third mutation"] = "LAVA",
+    ["fourth mutation"] = "GALAXY",
+    ["fifth mutation"] = "YINYANG",
+    ["sixth mutation"] = "RADIOACTIVE",
+    ["seventh mutation"] = "CURSED",
+    ["eighth mutation"] = "DIVINE",
+    ["ninth mutation"] = "CYBER",
+    ["tenth mutation"] = "PHANTOM",
+    ["eleventh mutation"] = "CRYSTAL",
+    ["color of crystal mutation"] = "BLUEPURPLE",
+    ["divine color"] = "YELLOW",
+}
+
+-- The chat paste ended here; the rest of the original script is missing.
